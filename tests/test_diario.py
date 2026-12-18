@@ -37,8 +37,8 @@ def _preparar(tmp_path, con_clientes=True, correo=True) -> Config:
     return Config(
         ficheros={n: datos / f"{n}.xlsx" for n in diario.FICHEROS},
         carpeta_informes=tmp_path / "informes",
-        correo={"usuario": "tienda@ejemplo.com", "destinatarios": "oficina@ejemplo.com",
-                "servidor": "smtp.ejemplo.com"} if correo else {},
+        correo={"usuario": "tienda@example.com", "destinatarios": "oficina@example.com",
+                "servidor": "smtp.example.com"} if correo else {},
     )
 
 
@@ -53,8 +53,8 @@ def test_leer_config(tmp_path):
         "[datos]\ncarpeta = /compartida\nclientes = fichas.xlsx\n"
         "[informes]\ncarpeta = /informes\n"
         "[reparto]\nfurgonetas = 2\n"
-        "[correo]\nservidor = smtp.ejemplo.com\nusuario = a@ejemplo.com\n"
-        "contrasena = 100%seguro\ndestinatarios = b@ejemplo.com\n", encoding="utf-8")
+        "[correo]\nservidor = smtp.example.com\nusuario = a@example.com\n"
+        "contrasena = 100%seguro\ndestinatarios = b@example.com\n", encoding="utf-8")
     c = leer_config(ini)
     assert c.ficheros["clientes"].name == "fichas.xlsx"
     assert c.ficheros["pedidos"].name == "pedidos.xlsx"  # nombre por defecto
@@ -81,7 +81,7 @@ def test_ejecucion_completa_envia_el_correo_con_el_informe(tmp_path):
     assert {"Ruta", "Propuestas"} <= set(pd.ExcelFile(informe).sheet_names)
 
     [mensaje] = correo.enviados
-    assert mensaje["To"] == "oficina@ejemplo.com"
+    assert mensaje["To"] == "oficina@example.com"
     assert "4 entregas hoy" in mensaje["Subject"]
     cuerpo = mensaje.get_body().get_content()
     assert "RUTA DE HOY: 4 paradas" in cuerpo and "Cliente 5 (P6): Falta material" in cuerpo
