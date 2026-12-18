@@ -254,7 +254,11 @@ def main(argv: list[str] | None = None) -> int:
         level=logging.INFO, format="%(asctime)s %(levelname)s %(message)s",
         handlers=[logging.FileHandler(aj.CARPETA / "conciliador.log", encoding="utf-8")])
     if "--comprobar" in argv:  # prueba sin ventana, la usa GitHub al fabricar el .exe
-        es.comprobar()
+        try:
+            log.info("Comprobación correcta: %s", es.comprobar())
+        except Exception:  # sin ventana de error: que quede en el log y acabe
+            log.exception("La comprobación ha fallado")
+            return 1
         return 0
     raiz = tk.Tk()
     Ventana(raiz)

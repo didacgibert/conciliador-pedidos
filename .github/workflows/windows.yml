@@ -24,12 +24,13 @@ jobs:
       - name: Fabricar Conciliador.exe
         run: pyinstaller --noconfirm --windowed --name Conciliador scripts/conciliador_windows.py
       - name: Probar el programa ya fabricado (sin ventana)
+        timeout-minutes: 5
         run: |
-          $p = Start-Process dist\Conciliador\Conciliador.exe -ArgumentList "--comprobar" -Wait -PassThru
-          if ($p.ExitCode -ne 0) {
-            Get-Content "$env:APPDATA\ConciliadorPedidos\conciliador.log"
-            exit 1
-          }
+          $p = Start-Process dist\Conciliador\Conciliador.exe -ArgumentList "--comprobar" -PassThru
+          $p | Wait-Process -Timeout 180 -ErrorAction SilentlyContinue
+          Get-Content "$env:APPDATA\ConciliadorPedidos\conciliador.log" -ErrorAction SilentlyContinue
+          if (-not $p.HasExited) { Stop-Process $p -Force; Write-Error "El programa no ha terminado"; exit 1 }
+          if ($p.ExitCode -ne 0) { exit 1 }
       - name: Comprimir
         run: Compress-Archive -Path dist\Conciliador -DestinationPath Conciliador-Windows.zip
       - uses: actions/upload-artifact@v7
