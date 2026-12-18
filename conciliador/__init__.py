@@ -3,4 +3,4 @@
 from .core import ENTREGADO, LISTO, PARCIAL, PENDIENTE, Resultado, conciliar
 
 __all__ = ["conciliar", "Resultado", "LISTO", "PARCIAL", "PENDIENTE", "ENTREGADO"]
-__version__ = "0.3.0"
+__version__ = "0.2.0"
