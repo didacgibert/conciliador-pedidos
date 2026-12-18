@@ -1,5 +1,7 @@
 # Conciliador de pedidos
 
+[![tests](https://github.com/didacgibert/conciliador-pedidos/actions/workflows/tests.yml/badge.svg)](https://github.com/didacgibert/conciliador-pedidos/actions/workflows/tests.yml)
+
 Herramienta en Python que cruza **pedidos**, **llegadas de material** y **entregas planificadas** para saber qué pedidos están listos para entregar, cuáles no y qué se está escapando. Después **propone el día de entrega**, **planifica la ruta de reparto** con distancias reales por carretera y **prepara el WhatsApp para cada cliente**.
 
 ## En 30 segundos
