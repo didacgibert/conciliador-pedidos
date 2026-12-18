@@ -19,7 +19,7 @@ jobs:
       - uses: actions/setup-python@v7
         with:
           python-version: "3.14"
-      - name: Instalar lo necesario (sin OR-Tools ni pytest: el programa no los usa)
+      - name: Instalar lo necesario (sin OR-Tools ni pytest, el programa no los usa)
         run: pip install "pandas>=2.0" "openpyxl>=3.1" "pyinstaller>=6.16"
       - name: Fabricar Conciliador.exe
         run: pyinstaller --noconfirm --windowed --name Conciliador scripts/conciliador_windows.py
