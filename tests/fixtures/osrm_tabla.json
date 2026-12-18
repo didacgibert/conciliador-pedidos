@@ -1,0 +1,171 @@
+{
+ "code": "Ok",
+ "distances": [
+  [
+   0,
+   42445.7,
+   56182.5,
+   41338.5,
+   53189.5
+  ],
+  [
+   47778.6,
+   0,
+   46425.1,
+   85629.6,
+   54912.1
+  ],
+  [
+   55658.7,
+   45965.7,
+   0,
+   93509.7,
+   84072.2
+  ],
+  [
+   42229.4,
+   80085.1,
+   93821.9,
+   0,
+   63178.3
+  ],
+  [
+   53015.7,
+   54199.4,
+   85047.4,
+   63709.6,
+   0
+  ]
+ ],
+ "destinations": [
+  {
+   "hint": "XksjiGBLI4gAAAAARAAAAAAAAAARAAAAAAAAAMGk4kEAAAAAgILdQAAAAABEAAAAAAAAABEAAADeKgEAZggrAJeOgAJoBysApY2AAgAALwIAAAAA",
+   "location": [
+    2.820198,
+    41.979543
+   ],
+   "name": "",
+   "distance": 34.14255926
+  },
+  {
+   "hint": "gl9kif___38JAAAADwAAAAAAAABMAAAAC9iLQJH6G0AAAAAAergGQgkAAAAPAAAAAAAAAEwAAADeKgEAgSktAOb2hAIUKi0ArPWEAgAAbwQAAAAA",
+   "location": [
+    2.959745,
+    42.26839
+   ],
+   "name": "Carrer Canigó",
+   "distance": 36.92660981
+  },
+  {
+   "hint": "NS89grbjoYQEAAAAJAAAADAAAAAlAAAA7D4vQCSbvkE8eP9B7zHDQQQAAAAkAAAAMAAAACUAAADeKgEATvslAHepgwKc_SUAqaeDAgQALw4AAAAA",
+   "location": [
+    2.489166,
+    42.183031
+   ],
+   "name": "Carrer dels Esgleiers",
+   "distance": 70.78011815
+  },
+  {
+   "hint": "HMEMgTjBDIEFAAAAIwAAAIIAAADNAAAAYdCAQO8cvEEgtrRCE50OQwUAAAAjAAAAggAAAM0AAADeKgEAvJkqAIfiewJ0mCoAjeN7AgQAPw4AAAAA",
+   "location": [
+    2.791868,
+    41.673351
+   ],
+   "name": "Passeig de Cortils i Vieta",
+   "distance": 39.90961731
+  },
+  {
+   "hint": "_RRYhBwVWIQQAAAAAAAAAK4AAAAAAAAA-gKSQAAAAABUtEFCAAAAABAAAAAAAAAArgAAAAAAAADeKgEAhkowAJiYfwKZSTAAZJh_AgIA7w8AAAAA",
+   "location": [
+    3.164806,
+    41.916568
+   ],
+   "name": "Carrer de Sant Sebastià",
+   "distance": 20.48956939
+  }
+ ],
+ "durations": [
+  [
+   0,
+   2322.1,
+   3228.5,
+   2493.4,
+   3073.5
+  ],
+  [
+   2431.5,
+   0,
+   2772.1,
+   4038.9,
+   3588
+  ],
+  [
+   3210.7,
+   2680.6,
+   0,
+   4818.1,
+   5129.9
+  ],
+  [
+   2507.7,
+   3953.2,
+   4859.6,
+   0,
+   3572.2
+  ],
+  [
+   3105.9,
+   3397.1,
+   5151.1,
+   3620.9,
+   0
+  ]
+ ],
+ "sources": [
+  {
+   "hint": "XksjiGBLI4gAAAAARAAAAAAAAAARAAAAAAAAAMGk4kEAAAAAgILdQAAAAABEAAAAAAAAABEAAADeKgEAZggrAJeOgAJoBysApY2AAgAALwIAAAAA",
+   "location": [
+    2.820198,
+    41.979543
+   ],
+   "name": "",
+   "distance": 34.14255926
+  },
+  {
+   "hint": "gl9kif___38JAAAADwAAAAAAAABMAAAAC9iLQJH6G0AAAAAAergGQgkAAAAPAAAAAAAAAEwAAADeKgEAgSktAOb2hAIUKi0ArPWEAgAAbwQAAAAA",
+   "location": [
+    2.959745,
+    42.26839
+   ],
+   "name": "Carrer Canigó",
+   "distance": 36.92660981
+  },
+  {
+   "hint": "NS89grbjoYQEAAAAJAAAADAAAAAlAAAA7D4vQCSbvkE8eP9B7zHDQQQAAAAkAAAAMAAAACUAAADeKgEATvslAHepgwKc_SUAqaeDAgQALw4AAAAA",
+   "location": [
+    2.489166,
+    42.183031
+   ],
+   "name": "Carrer dels Esgleiers",
+   "distance": 70.78011815
+  },
+  {
+   "hint": "HMEMgTjBDIEFAAAAIwAAAIIAAADNAAAAYdCAQO8cvEEgtrRCE50OQwUAAAAjAAAAggAAAM0AAADeKgEAvJkqAIfiewJ0mCoAjeN7AgQAPw4AAAAA",
+   "location": [
+    2.791868,
+    41.673351
+   ],
+   "name": "Passeig de Cortils i Vieta",
+   "distance": 39.90961731
+  },
+  {
+   "hint": "_RRYhBwVWIQQAAAAAAAAAK4AAAAAAAAA-gKSQAAAAABUtEFCAAAAABAAAAAAAAAArgAAAAAAAADeKgEAhkowAJiYfwKZSTAAZJh_AgIA7w8AAAAA",
+   "location": [
+    3.164806,
+    41.916568
+   ],
+   "name": "Carrer de Sant Sebastià",
+   "distance": 20.48956939
+  }
+ ]
+}

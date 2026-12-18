@@ -1,0 +1,117 @@
+{
+ "Girona": [
+  {
+   "place_id": 83547084,
+   "licence": "Data © OpenStreetMap contributors, ODbL 1.0. http://osm.org/copyright",
+   "osm_type": "relation",
+   "osm_id": 343535,
+   "lat": "41.9793006",
+   "lon": "2.8199439",
+   "class": "boundary",
+   "type": "administrative",
+   "place_rank": 16,
+   "importance": 0.6395997002185432,
+   "addresstype": "city",
+   "name": "Girona",
+   "display_name": "Girona, Gironès, Girona, Catalunya, España",
+   "boundingbox": [
+    "41.9392441",
+    "42.0297266",
+    "2.7831004",
+    "2.8982394"
+   ]
+  }
+ ],
+ "Plaça de Gala i Salvador Dalí, Figueres": [
+  {
+   "place_id": 84558060,
+   "licence": "Data © OpenStreetMap contributors, ODbL 1.0. http://osm.org/copyright",
+   "osm_type": "way",
+   "osm_id": 75685725,
+   "lat": "42.2680760",
+   "lon": "2.9598918",
+   "class": "highway",
+   "type": "pedestrian",
+   "place_rank": 25,
+   "importance": 0.09078915819201436,
+   "addresstype": "pedestrian",
+   "name": "Plaça de Gala i Salvador Dalí",
+   "display_name": "Plaça de Gala i Salvador Dalí, Figueres, Alt Empordà, Girona, Catalunya, España",
+   "boundingbox": [
+    "42.2677666",
+    "42.2683345",
+    "2.9595778",
+    "2.9601206"
+   ]
+  }
+ ],
+ "Plaça Major, Olot": [
+  {
+   "place_id": 84805521,
+   "licence": "Data © OpenStreetMap contributors, ODbL 1.0. http://osm.org/copyright",
+   "osm_type": "way",
+   "osm_id": 177551460,
+   "lat": "42.1825695",
+   "lon": "2.4897564",
+   "class": "highway",
+   "type": "pedestrian",
+   "place_rank": 26,
+   "importance": 0.05339536964980541,
+   "addresstype": "pedestrian",
+   "name": "Plaça Major",
+   "display_name": "Plaça Major, Olot, Garrotxa, Girona, Catalunya, 17810, España",
+   "boundingbox": [
+    "42.1823348",
+    "42.1828283",
+    "2.4893898",
+    "2.4901207"
+   ]
+  }
+ ],
+ "Passeig de Dintre, Blanes": [
+  {
+   "place_id": 83854536,
+   "licence": "Data © OpenStreetMap contributors, ODbL 1.0. http://osm.org/copyright",
+   "osm_type": "way",
+   "osm_id": 41220788,
+   "lat": "41.6736131",
+   "lon": "2.7915404",
+   "class": "highway",
+   "type": "pedestrian",
+   "place_rank": 26,
+   "importance": 0.05339339360646979,
+   "addresstype": "pedestrian",
+   "name": "Passeig de Dintre",
+   "display_name": "Passeig de Dintre, sa Maçaneda, Blanes, la Selva, Girona, Catalunya, 17300, España",
+   "boundingbox": [
+    "41.6729731",
+    "41.6742582",
+    "2.7907159",
+    "2.7924055"
+   ]
+  }
+ ],
+ "Plaça Nova, Palafrugell": [
+  {
+   "place_id": 83332540,
+   "licence": "Data © OpenStreetMap contributors, ODbL 1.0. http://osm.org/copyright",
+   "osm_type": "node",
+   "osm_id": 1790371583,
+   "lat": "41.9165161",
+   "lon": "3.1645694",
+   "class": "place",
+   "type": "square",
+   "place_rank": 25,
+   "importance": 0.1507975276546128,
+   "addresstype": "square",
+   "name": "Plaça Nova",
+   "display_name": "Plaça Nova, Palafrugell, Baix Empordà, Girona, Catalunya, 17200, España",
+   "boundingbox": [
+    "41.9164661",
+    "41.9165661",
+    "3.1645194",
+    "3.1646194"
+   ]
+  }
+ ]
+}

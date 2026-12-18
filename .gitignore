@@ -1,0 +1,11 @@
+__pycache__/
+*.pyc
+.pytest_cache/
+.venv/
+/cache/
+/config.ini
+# Instrucciones locales para Claude Code (no se publican)
+CLAUDE.md
+# Informes generados (se crean al ejecutar; no son código)
+informe*.xlsx
+.DS_Store
