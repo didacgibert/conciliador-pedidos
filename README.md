@@ -10,7 +10,7 @@ Herramienta en Python que cruza **pedidos**, **llegadas de material** y **entreg
 | --- | --- |
 | **Problema** | En una tienda de mobiliario a medida, el material llega por partes y nadie cruza lo que llega con lo que necesita cada pedido: pedidos completos que nadie entrega y entregas prometidas sin material. |
 | **Solución** | Un proceso automático que cada mañana concilia pedidos y material, decide qué se puede enviar, propone el día a cada cliente, calcula la ruta óptima y deja preparados los WhatsApp. El resumen llega por correo. |
-| **Resultado del piloto** | Incidencias de material sin detectar: de 4-5 al mes a 0 desde la primera semana. Implantado en 4 semanas. |
+| **Resultado del piloto (conciliación)** | Incidencias de material sin detectar: de 4-5 al mes a 0 desde la primera semana. Implantado en 4 semanas. |
 | **Tecnología** | Python, pandas, OR-Tools, OpenStreetMap (Nominatim y OSRM), Excel como interfaz, más de 100 tests automáticos. |
 
 ## El problema
@@ -32,6 +32,8 @@ La lógica de esta herramienta sale de un piloto que hice en 2026 en una empresa
 | Tiempo de implantación | — | 4 semanas |
 
 En la empresa se implantó dentro de las herramientas que el equipo ya usaba. Este repositorio reproduce la misma lógica en Python para que sea reutilizable en cualquier empresa.
+
+El piloto y sus resultados corresponden a la **conciliación** (apartado 1). La regla de viajes, la propuesta de día, la ruta, los WhatsApp y la ejecución diaria se han añadido después en este repositorio y todavía no se han usado en producción.
 
 ## Qué hace
 
@@ -102,7 +104,7 @@ Propuesta de día:
 
 Aviso el día antes, con la hora estimada de llegada:
 
-> Hola, Despatx Soler. Li recordem el lliurament de la seva comanda P-2026020 el dimecres 16/12. Arribarem entre les 08:30 i les 09:30. Si hi ha cap problema, respongui aquest missatge. Gràcies.
+> Hola, Família Puig. Li recordem el lliurament de la seva comanda P-2026101 el dilluns 21/12. Arribarem entre les 10:45 i les 12:00. Si hi ha cap problema, respongui aquest missatge. Gràcies.
 
 No necesita ninguna cuenta ni servicio de pago: solo hay que pulsar enviar. Si el cliente no tiene teléfono en la ficha, el enlace abre WhatsApp y se elige el contacto a mano.
 
@@ -157,7 +159,7 @@ Alertas de prioridad alta:
   ...
 ```
 
-### Propuesta de día y ruta
+### Propuesta de día
 
 Se añaden las opciones al mismo comando (necesitan conexión a internet la primera vez; después usan la caché):
 
@@ -169,23 +171,10 @@ python -m conciliador \
   --hoy 2026-12-15 \
   --clientes datos_ejemplo/clientes.xlsx \
   --montaje datos_ejemplo/montaje.xlsx \
-  --proponer \
-  --ruta --dia-reparto 2026-12-16
+  --proponer
 ```
 
 ```
-Ruta de reparto:
-  1.0   Girona                 sale 08:00                    0.0 km
-  1.1   Despatx Soler          llega 08:27 · sale 12:00     22.0 km
-  1.2   Girona                 llega 12:25                  21.0 km
-  Día de reparto         16/12/2026
-  Paradas en ruta        1
-  Km totales             43.0
-  Tiempo total           4 h 25 min
-  Clientes que no caben  1
-  Método                 Óptimo exacto
-  ! Despatx Soler (P-2026009): Falta material
-
 Propuesta de día para pedidos listos sin fecha:
   Hotel Mas Roig         miércoles 16/12    +186 min, +79.2 km  (P-2026027)
   Família Costa          viernes 18/12      +120 min, +0.0 km  (P-2026023)
@@ -193,7 +182,29 @@ Propuesta de día para pedidos listos sin fecha:
   Família Puig           Ha pagado 1 viaje: espera a P-2026003, P-2026004  (P-2026012)
 ```
 
-Sr. Ferrer (Blanes) se propone el mismo día que Família Costa (Lloret de Mar), que ya tenía entrega: añadirlo solo cuesta 10 km.
+Sr. Ferrer (Blanes) se propone el mismo día que Família Costa (Lloret de Mar), que ya tenía entrega: añadirlo solo cuesta 10 km. Família Puig no se propone porque ha pagado un solo viaje y aún le faltan pedidos.
+
+### Ruta del día
+
+Con `--ruta --dia-reparto AAAA-MM-DD`. Esta es la salida de la prueba real con 4 direcciones de la provincia de Girona (clientes ficticios), la misma de la captura de arriba:
+
+```
+Ruta de reparto:
+  1.0   Girona                 sale 08:00                    0.0 km
+  1.1   Sr. Ferrer             llega 08:42 · sale 09:07     41.3 km
+  1.2   Hotel Mas Roig         llega 10:06 · sale 10:31     63.2 km
+  1.3   Família Puig           llega 11:28 · sale 11:53     54.2 km
+  1.4   Sra. Vidal             llega 12:39 · sale 13:04     46.4 km
+  1.5   Girona                 llega 13:57                  55.7 km
+  Día de reparto         21/12/2026
+  Paradas en ruta        4
+  Km totales             260.8
+  Tiempo total           5 h 57 min
+  Clientes que no caben  0
+  Método                 Óptimo exacto
+```
+
+Blanes → Palafrugell → Figueres → Olot es la más rápida de las 24 órdenes posibles (lo comprueba un test con estas mismas direcciones) y también la más corta en kilómetros.
 
 | Opción | Qué hace | Por defecto |
 | --- | --- | --- |
@@ -215,23 +226,24 @@ Sr. Ferrer (Blanes) se propone el mismo día que Família Costa (Lloret de Mar),
 5. Envía por correo el resumen con el informe adjunto:
 
 ```
-Resumen del miércoles 16/12/2026
+Resumen del martes 15/12/2026
 
 Pedidos analizados: 30
 Listos para entregar: 20
 ...
 ALERTAS DE PRIORIDAD ALTA
   - P-2026004: Entrega vencida sin material. Entrega prevista el 14/12/2026 y faltan 3 unidades.
+  - P-2026012: Listo sin entrega programada. Todo el material ha llegado y el pedido no tiene fecha de entrega.
   ...
-RUTA DE HOY: 1 parada, 43.0 km, 4 h 25 min
-  1. Despatx Soler: llega 08:27, sale 12:00
-  ! Despatx Soler (P-2026009): Falta material
+RUTA DE HOY: no hay entregas programadas.
 
 PEDIDOS LISTOS SIN FECHA (confirmar con el cliente por WhatsApp)
-  - Hotel Mas Roig: proponer el jueves 17/12
+  - Hotel Mas Roig: proponer el miércoles 16/12
   - Família Costa: proponer el viernes 18/12
   ...
 ```
+
+Los días con reparto, el apartado RUTA DE HOY lista las paradas en orden con la hora de llegada y salida, como en el ejemplo de la ruta.
 
 Si no hay internet, envía igualmente la conciliación y avisa de que no ha podido calcular la ruta. Si falla el correo, no da el día por hecho y lo vuelve a intentar la próxima vez que se encienda el ordenador. Todo queda registrado en `conciliador.log`, en la carpeta de informes.
 
