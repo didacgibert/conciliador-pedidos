@@ -86,6 +86,10 @@ Para los pedidos con entrega ese día que se pueden enviar, sale y vuelve a **Gi
   - Más paradas o varias furgonetas: **OR-Tools** de Google (problema de rutas con ventanas horarias).
 - Si no cabe todo en la jornada, visita el máximo de clientes posible y **avisa de lo que se queda fuera y por qué**.
 
+![Hoja "Ruta" del informe: 4 paradas con hora de llegada, km y enlace de WhatsApp](docs/ruta_4_paradas.png)
+
+*Prueba real con 4 direcciones de la provincia de Girona (clientes ficticios): la ruta elegida es la más rápida y la más corta de las 24 combinaciones posibles.*
+
 ### 5. WhatsApp al cliente
 
 Cada propuesta de día y cada parada de la ruta lleva un enlace **"Enviar"** en el Excel. Al hacer clic, WhatsApp se abre con el mensaje ya escrito **en el idioma del cliente**: castellano, catalán, inglés o francés (columna `idioma`; si está vacía, castellano).

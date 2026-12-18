@@ -90,18 +90,22 @@ def _hoja_ruta(writer, reparto: Ruta) -> None:
     visitas.to_excel(writer, sheet_name="Ruta", index=False)
     ws = writer.sheets["Ruta"]
     _enlaces(ws)
+    # Resumen y avisos debajo, en las columnas Cliente y Dirección (que ya son anchas),
+    # para no ensanchar las columnas numéricas de la tabla
+    col = visitas.columns.get_loc("Cliente") + 1
     fila = len(visitas) + 3
     for indicador, valor in reparto.resumen().items():
-        ws.cell(row=fila, column=1, value=indicador).font = Font(bold=True)
-        ws.cell(row=fila, column=2, value=valor)
+        ws.cell(row=fila, column=col, value=indicador).font = Font(bold=True)
+        ws.cell(row=fila, column=col + 1, value=valor).alignment = Alignment(horizontal="left")
         fila += 1
     if not reparto.no_caben.empty:
         fila += 1
-        ws.cell(row=fila, column=1, value="Pedidos que no caben en la ruta").font = Font(bold=True)
+        ws.cell(row=fila, column=col, value="No caben en la ruta").font = Font(bold=True)
         for _, n in reparto.no_caben.iterrows():
             fila += 1
-            for col, valor in enumerate([n["cliente"], n["pedidos"], n["motivo"]], start=1):
-                ws.cell(row=fila, column=col, value=valor).fill = COLORES_PRIORIDAD["Alta"]
+            for desplazamiento, valor in enumerate([n["cliente"], n["motivo"], n["pedidos"]]):
+                celda = ws.cell(row=fila, column=col + desplazamiento, value=valor)
+                celda.fill = COLORES_PRIORIDAD["Alta"]
 
 
 def _enlaces(ws) -> None:
