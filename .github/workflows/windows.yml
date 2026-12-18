@@ -23,6 +23,13 @@ jobs:
         run: pip install "pandas>=2.0" "openpyxl>=3.1" "pyinstaller>=6.16"
       - name: Fabricar Conciliador.exe
         run: pyinstaller --noconfirm --windowed --name Conciliador scripts/conciliador_windows.py
+      - name: Probar la misma versión con consola (si falla, aquí se ve el error)
+        timeout-minutes: 5
+        run: |
+          pyinstaller --noconfirm --console --name Diagnostico --distpath diagnostico scripts/conciliador_windows.py
+          diagnostico\Diagnostico\Diagnostico.exe --comprobar
+          Get-Content "$env:APPDATA\ConciliadorPedidos\conciliador.log" -ErrorAction SilentlyContinue
+          if ($LASTEXITCODE -ne 0) { exit 1 }
       - name: Probar el programa ya fabricado (sin ventana)
         timeout-minutes: 5
         run: |
