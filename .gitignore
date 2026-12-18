@@ -11,3 +11,8 @@ informe*.xlsx
 .DS_Store
 # Ficheros temporales de Excel (se crean mientras un Excel está abierto)
 ~$*
+
+# Programa de Windows (lo fabrica GitHub)
+build/
+dist/
+*.spec

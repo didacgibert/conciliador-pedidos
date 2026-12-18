@@ -157,12 +157,24 @@ def enviar_correo(config: Config, mensaje: EmailMessage) -> None:
         conexion.send_message(mensaje)
 
 
+@dataclass
+class Ejecucion:
+    informe: Path
+    resumen: str          # el mismo texto que el correo
+    correo_enviado: bool
+
+
 def ejecutar(config: Config, hoy: date | None = None, forzar: bool = False,
              enviar=enviar_correo, pedir=geo.pedir_json,
-             carpeta_cache: Path = geo.CARPETA_CACHE) -> Path | None:
-    """Hace todo el circuito del día. Devuelve el informe, o None si ya se hizo hoy."""
+             carpeta_cache: Path = geo.CARPETA_CACHE) -> Ejecucion | None:
+    """Hace todo el circuito del día. Devuelve None si ya se hizo hoy (y no se fuerza).
+
+    Con `forzar` se vuelve a generar el informe, pero el correo solo sale una vez al día:
+    así pulsar varias veces el botón del programa no llena el buzón.
+    """
     hoy = hoy or date.today()
-    if not forzar and ya_ejecutado_hoy(config, hoy):
+    ya_hecho = ya_ejecutado_hoy(config, hoy)
+    if not forzar and ya_hecho:
         log.info("Ya se ejecutó hoy (%s): no hago nada.", hoy)
         return None
 
@@ -195,17 +207,19 @@ def ejecutar(config: Config, hoy: date | None = None, forzar: bool = False,
     informe = guardar_informe(config, hoy, resultado, reparto, propuestas)
     log.info("Informe guardado en %s", informe)
 
-    if config.correo:
+    resumen = texto_resumen(resultado, reparto, propuestas, avisos)
+    enviado = False
+    if config.correo and not ya_hecho:
         altas = int((resultado.alertas["prioridad"] == "Alta").sum())
         paradas = reparto.resumen()["Paradas en ruta"] if reparto is not None else 0
         asunto = f"Pedidos {hoy:%d/%m}: {altas} alertas altas, {paradas} entregas hoy"
-        mensaje = crear_correo(config, asunto, texto_resumen(resultado, reparto, propuestas, avisos),
-                               informe)
-        enviar(config, mensaje)  # si falla, no se marca el día: se reintenta al volver a encender
+        enviar(config, crear_correo(config, asunto, resumen, informe))
+        # si falla, no se marca el día: se reintenta al volver a encender
         log.info("Correo enviado a %s", config.correo["destinatarios"])
+        enviado = True
 
     (config.carpeta_informes / MARCA).write_text(hoy.isoformat(), encoding="utf-8")
-    return informe
+    return Ejecucion(informe=informe, resumen=resumen, correo_enviado=enviado)
 
 
 def main(argv: list[str] | None = None) -> int:

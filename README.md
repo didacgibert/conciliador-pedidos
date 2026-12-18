@@ -121,9 +121,25 @@ Un pedido entregado pasa a **ENTREGADO** y ya no aparece en alertas, propuestas 
 
 Una hoja por apartado: Resumen, Alertas, Pedidos, Líneas y, si se piden, **Ruta** y **Propuestas**, con colores por estado y prioridad.
 
-## Uso
+## Programa para Windows (sin instalar Python)
 
-Requiere Python 3.10 o superior.
+Para la tienda hay un programa con ventana: **Conciliador.exe**. Lo fabrica GitHub automáticamente a partir de este código, con su propio Windows, y se descarga ya hecho.
+
+1. Descargar `Conciliador-Windows.zip` de la última versión en [Releases](https://github.com/didacgibert/conciliador-pedidos/releases).
+2. Botón derecho → **Extraer todo**, y mover la carpeta `Conciliador` a Documentos.
+3. Abrir `Conciliador.exe`. La primera vez Windows puede avisar («Windows protegió su PC») porque el programa no está firmado: **Más información → Ejecutar de todas formas**.
+4. En **Configuración**:
+   - Elegir la carpeta de los Excel (la carpeta compartida). Si aún no existen, **Crear plantillas Excel** crea los cinco ficheros con sus columnas y una fila de ejemplo.
+   - Opcional: el correo que recibirá el resumen. Con Gmail hace falta una **contraseña de aplicación**, no la contraseña normal.
+   - Marcar **Abrir el programa al encender el ordenador** y pulsar **Crear icono en el escritorio**.
+
+Cada vez que se abre, el programa revisa los pedidos, enseña el resumen del día y guarda el informe en la subcarpeta `Informes`. **Abrir informe** lo abre en Excel. El correo sale solo la primera vez del día, aunque se pulse **Revisar pedidos de hoy** varias veces.
+
+La configuración se guarda en `%APPDATA%\ConciliadorPedidos`, fuera de la carpeta del programa: al actualizar a una versión nueva no se pierde.
+
+## Uso con Python
+
+Para desarrollar o usarlo desde la terminal. Requiere Python 3.10 o superior.
 
 ```bash
 python3 -m venv .venv
@@ -247,7 +263,9 @@ Los días con reparto, el apartado RUTA DE HOY lista las paradas en orden con la
 
 Si no hay internet, envía igualmente la conciliación y avisa de que no ha podido calcular la ruta. Si falla el correo, no da el día por hecho y lo vuelve a intentar la próxima vez que se encienda el ordenador. Todo queda registrado en `conciliador.log`, en la carpeta de informes.
 
-#### Instalación en el ordenador de la tienda (Windows)
+#### Instalación con Python en Windows
+
+Es la alternativa al programa con ventana, para quien prefiera la terminal.
 
 1. Instalar Python 3.14 desde [python.org](https://www.python.org/downloads/) marcando **"Add python.exe to PATH"**.
 2. Copiar la carpeta del proyecto al ordenador y, dentro de ella, abrir una terminal:
@@ -291,12 +309,20 @@ conciliador/
   mensajes.py     textos de WhatsApp en 4 idiomas y enlaces
   informe.py      informe Excel con formato
   diario.py       ejecución diaria automática y correo
+  ventana.py      programa con ventana (Windows)
+  escritorio.py   lo que hace la ventana: revisar, errores claros, accesos directos
+  ajustes.py      configuración del programa con ventana
+  plantillas.py   Excel vacíos para empezar
   __main__.py     línea de comandos
 scripts/
   generar_datos_ejemplo.py
+  conciliador_windows.py    punto de entrada de Conciliador.exe
   ejecutar_diario.bat       lanzador para la carpeta Inicio de Windows
 config.ejemplo.ini          plantilla de configuración
 tests/
+.github/workflows/
+  tests.yml       tests en Linux y Windows en cada cambio
+  windows.yml     fabrica y publica Conciliador.exe
 ```
 
 ## Próximos pasos

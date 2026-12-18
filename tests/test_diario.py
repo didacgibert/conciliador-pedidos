@@ -76,8 +76,10 @@ def test_config_inexistente(tmp_path):
 
 def test_ejecucion_completa_envia_el_correo_con_el_informe(tmp_path):
     config, correo = _preparar(tmp_path), CorreoFalso()
-    informe = _ejecutar(config, tmp_path, enviar=correo)
+    ejecucion = _ejecutar(config, tmp_path, enviar=correo)
+    informe = ejecucion.informe
     assert informe.name == "informe_2026-12-15.xlsx" and informe.exists()
+    assert ejecucion.correo_enviado and "RUTA DE HOY: 4 paradas" in ejecucion.resumen
     assert {"Ruta", "Propuestas"} <= set(pd.ExcelFile(informe).sheet_names)
 
     [mensaje] = correo.enviados
@@ -94,8 +96,10 @@ def test_solo_una_vez_al_dia(tmp_path):
     assert _ejecutar(config, tmp_path, enviar=correo) is not None
     assert _ejecutar(config, tmp_path, enviar=correo) is None  # reinicio del ordenador
     assert len(correo.enviados) == 1
-    assert _ejecutar(config, tmp_path, enviar=correo, forzar=True) is not None
-    assert len(correo.enviados) == 2
+    # Forzando (botón del programa) se rehace el informe, pero el correo no se repite
+    forzada = _ejecutar(config, tmp_path, enviar=correo, forzar=True)
+    assert forzada is not None and not forzada.correo_enviado
+    assert len(correo.enviados) == 1
 
 
 def test_si_falla_el_correo_se_reintenta_la_proxima_vez(tmp_path):
@@ -112,7 +116,7 @@ def test_sin_internet_envia_igualmente_la_conciliacion(tmp_path):
         raise OSError("sin conexión")
 
     config, correo = _preparar(tmp_path), CorreoFalso()
-    informe = _ejecutar(config, tmp_path, enviar=correo, pedir=sin_red)
+    informe = _ejecutar(config, tmp_path, enviar=correo, pedir=sin_red).informe
     assert informe.exists()
     cuerpo = correo.enviados[0].get_body().get_content()
     assert "No se ha podido calcular la ruta de hoy: sin conexión" in cuerpo
@@ -121,15 +125,16 @@ def test_sin_internet_envia_igualmente_la_conciliacion(tmp_path):
 
 def test_sin_fichero_de_clientes(tmp_path):
     correo = CorreoFalso()
-    informe = _ejecutar(_preparar(tmp_path, con_clientes=False), tmp_path, enviar=correo)
+    informe = _ejecutar(_preparar(tmp_path, con_clientes=False), tmp_path, enviar=correo).informe
     assert "Ruta" not in pd.ExcelFile(informe).sheet_names
     assert "sin ruta ni propuestas" in correo.enviados[0].get_body().get_content()
 
 
 def test_sin_correo_configurado_solo_guarda_el_informe(tmp_path):
     correo = CorreoFalso()
-    informe = _ejecutar(_preparar(tmp_path, correo=False), tmp_path, enviar=correo)
-    assert informe.exists() and correo.enviados == []
+    ejecucion = _ejecutar(_preparar(tmp_path, correo=False), tmp_path, enviar=correo)
+    assert ejecucion.informe.exists() and correo.enviados == []
+    assert not ejecucion.correo_enviado
 
 
 def test_falta_un_fichero_obligatorio(tmp_path):
@@ -150,7 +155,7 @@ def test_informe_abierto_en_excel_se_guarda_con_otro_nombre(tmp_path, monkeypatc
         return original(resultado, ruta, *resto)
 
     monkeypatch.setattr(diario, "escribir_informe", bloqueado_la_primera_vez)
-    informe = _ejecutar(_preparar(tmp_path, correo=False), tmp_path)
+    informe = _ejecutar(_preparar(tmp_path, correo=False), tmp_path).informe
     assert informe.name.startswith("informe_2026-12-15_") and informe.exists()
 
 
